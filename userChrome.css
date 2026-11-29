@@ -981,6 +981,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   transform: none !important;
   width: 40.5px !important;
   height: 36px !important;
+  opacity: 1 !important;
   position: fixed;
   top: 8px;
   right: 44.5px;
