@@ -479,12 +479,17 @@ toolbarbutton.bookmark-item:not(.subviewbutton) {
   anchor-name: --urlbar;
   margin-inline-start: 4px !important;
   margin-inline-end: auto !important;
-  transition: max-width .25s .5s !important;
-  max-width: 36px !important;
+  max-width: 275px !important;
 @media (min-width: 610px) and (max-width: 866px) {
   margin-inline-start: auto !important;
+}
+@media -moz-pref("gwt.urlbar") {
+  max-width: 36px !important;
+  transition: max-width .25s .5s !important;
+@media (min-width: 610px) and (max-width: 866px) {
   max-width: 315px !important;
 }
+@media (max-width: 609px), (min-width: 867px) {
 #urlbar {
   background-image: url("chrome://global/skin/icons/search-glass.svg");
   background-repeat: no-repeat;
@@ -522,6 +527,8 @@ toolbarbutton.bookmark-item:not(.subviewbutton) {
 }
 &:is(:hover, [open]) {
   fill-opacity: 1 !important;
+}
+}
 }
 }
 }
@@ -644,6 +651,9 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   padding: 0 !important;
   width: 36px !important;
   height: 36px !important;
+@media -moz-pref("gwt.oneliner") and (not -moz-pref("sidebar.verticalTabs")) {
+  margin-inline: 4.5px !important;
+}
 > .toolbarbutton-icon,
 > .toolbarbutton-badge-stack {
   width: 36px !important;
@@ -686,6 +696,9 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 #nav-bar {
 #back-button, #forward-button {
   margin: 8px !important;
+@media -moz-pref("gwt.oneliner") and (not -moz-pref("sidebar.verticalTabs")) {
+  margin-inline: 4.5px 8px !important;
+}
 > .toolbarbutton-icon {
   width: 29px !important;
   height: 29px !important;
@@ -704,6 +717,9 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 #forward-button {
   border-left: 1px solid transparent !important;
   border-image: linear-gradient( to bottom, transparent 24%, rgba(130, 130, 130, .1) 24%, rgba(130, 130, 130, .1) 76%, transparent 76%) 1 !important;
+@media -moz-pref("gwt.oneliner") and (not -moz-pref("sidebar.verticalTabs")) {
+  margin-inline: 8px 4.5px !important;
+}
 > .toolbarbutton-icon {
   margin-inline-start: 1px;
 }
@@ -727,6 +743,9 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 #back-button + #forward-button {
   margin-inline-start: -44.5px !important;
   margin-inline-end: 9.5px !important;
+@media -moz-pref("gwt.oneliner") and (not -moz-pref("sidebar.verticalTabs")) {
+  margin-inline-end: 6px !important;
+}
 }
 
 #nav-bar-customization-target > #back-button:first-child:has(+ #forward-button) {
@@ -746,6 +765,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 #back-button:has(+ #forward-button[disabled]) {
   max-width: 36px !important;
   min-width: 36px !important;
+  margin-inline: 4.5px !important;
 > .toolbarbutton-icon {
   margin-inline-start: 0;
   width: 36px !important;
@@ -769,6 +789,9 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   padding: 0 !important;
   width: 36px !important;
   height: 36px !important;
+@media -moz-pref("gwt.oneliner") and (not -moz-pref("sidebar.verticalTabs")) {
+  margin-inline: 4.5px !important;
+}
 > #reload-button .toolbarbutton-icon, #stop-button .toolbarbutton-icon {
   margin-inline-start: -2px !important;
   width: 36px !important;
@@ -787,42 +810,17 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 }
 }
 
-@media not -moz-pref("sidebar.verticalTabs") {
-@media -moz-pref("gwt.oneliner") {
-#new-tab-button,
-#tabs-newtab-button,
-#nav-bar #alltabs-button,
-#TabsToolbar #alltabs-button {
-  background: var(--bg5) !important;
-  box-shadow: var(--bs3) !important;
-  border-radius: 50%;
-  margin: 4px 8px 0 8px !important;
-  padding: 0 !important;
-  width: 36px !important;
-  height: 36px !important;
-> .toolbarbutton-icon,
-> .toolbarbutton-badge-stack {
-  width: 36px !important;
-  height: 36px !important;
-  padding: 10px !important;
-}
-}
-#nav-bar #alltabs-button {
-  margin: 8px 8px 0 8px !important;
-}
-}
-}
-
 #unified-extensions-button {
   background: var(--bg5) !important;
   border-radius: 50% 0 0 50% !important;
-  margin: 8px 0 !important;
+  margin: 8px -1.5px 8px 8px !important;
   padding: 0 !important;
   width: 37.5px !important;
   height: 36px !important;
-  margin-inline-start: 8px !important;
-  margin-inline-end: -1.5px !important;
   clip-path: inset(-20px 1.5px -20px -20px);
+@media -moz-pref("gwt.oneliner") and (not -moz-pref("sidebar.verticalTabs")) {
+  margin-inline-start: 5px !important;
+}
 > .toolbarbutton-icon {
   width: 29px !important;
   height: 29px !important;
@@ -927,7 +925,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   scale: 1.1;
   padding: 5px !important;
 }
-@media -moz-pref("sidebar.verticalTabs") or -moz-pref("gwt.oneliner") {
+@media -moz-pref("sidebar.verticalTabs") {
 :root:not(:has(#nav-bar-overflow-button:not(#nav-bar:not([overflowing], [nonemptyoverflow], [customizing]) > #nav-bar-overflow-button), #unified-extensions-button ~ :is(toolbarbutton, toolbaritem):not([hidden]):not([collapsed]))):has(#unified-extensions-button[hidden]) & {
   border-radius: 50% !important;
   width: 36px !important;
@@ -972,7 +970,8 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 }
 }
 
-@media (not -moz-pref("gwt.oneliner")) and (not -moz-pref("sidebar.verticalTabs")) {
+@media not -moz-pref("sidebar.verticalTabs") {
+:root:not([customizing]) {
 #new-tab-button, #tabs-newtab-button {
   background: var(--bg5) !important;
   box-shadow: var(--bs3) !important;
@@ -995,7 +994,37 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   padding: 6px !important;
 }
 }
+#PanelUI-menu-button {
+  margin-inline-start: 36px !important;
+@media -moz-pref("gwt.oneliner") and (min-width: 610px) and (max-width: 866px) {
+  margin-inline-start: -1.5px !important;  
+}
+}
+@media -moz-pref("gwt.oneliner") {
+#nav-bar #alltabs-button,
+#TabsToolbar #alltabs-button {
+  background: var(--bg5) !important;
+  box-shadow: var(--bs3) !important;
+  border-radius: 50%;
+  margin: 4px 4px 0 7px !important;
+  padding: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+> .toolbarbutton-icon,
+> .toolbarbutton-badge-stack {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 10px !important;
+}
+}
+#nav-bar #alltabs-button {
+  margin: 8px 4px 0 7px !important;
+}
+}
+}
+}
 
+@media (not -moz-pref("gwt.oneliner")) and (not -moz-pref("sidebar.verticalTabs")) {
 :root:not([customizing]) #TabsToolbar #alltabs-button {
   position: fixed !important;
   top: 20px;
@@ -1003,11 +1032,6 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   opacity: 0;
   pointer-events: none;
 }
-
-#PanelUI-menu-button {
-  margin-inline-start: 36px !important;
-}
-
 #nav-bar #alltabs-button {
   background: var(--bg5) !important;
   box-shadow: var(--bs3) !important;
@@ -1166,7 +1190,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 @media -moz-pref("gwt.oneliner") {
 @media not -moz-pref("sidebar.verticalTabs") {
 .urlbar-input-container .urlbar-input {
-  mask-image: linear-gradient(to left, transparent, #fff 15ch) !important;
+  mask-image: linear-gradient(to left, transparent, #fff 5ch) !important;
 }
 }
 }
@@ -1185,7 +1209,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   min-width: 150% !important;
 }
 .urlbar-input-container[pageproxystate="invalid"] .urlbar-input {
-  mask-image: linear-gradient(to left, transparent, #fff 15ch) !important;
+  mask-image: linear-gradient(to left, transparent, #fff 5ch) !important;
 #urlbar:is(:hover, [focused], [open]) & {
   mask-image: none !important;
 }
@@ -1466,6 +1490,13 @@ button > & {
   backdrop-filter: blur(10px) !important;
 }
 }
+.tabbrowser-tab[pinned] & {
+  background-color: var(--bg2);
+&[selected] {
+  background-color: var(--bg2-active) !important;
+  box-shadow: none !important;
+}
+}
 @media not -moz-pref("gwt.oneliner") {
   max-height: 28px !important;
   min-height: 28px !important;
@@ -1483,11 +1514,6 @@ button > & {
   max-height: 32px !important;
   min-height: 32px !important;
   width: 32px !important;
-  background-color: var(--bg2);
-&[selected] {
-  background-color: var(--bg2-active) !important;
-  box-shadow: none !important;
-}
 }
 }
 @media -moz-pref("gwt.oneliner") {
@@ -1685,9 +1711,6 @@ tab-group {
 }
 &[movingtab] {
   padding-bottom: 0 !important;
-}
-.tab-stack {
-  margin-inline: 2px !important;
 }
 .tab-audio-button {
   margin-inline-end: -2px !important;
@@ -2768,11 +2791,10 @@ input[type="checkbox"] {
 }
 }
 
-input {
-  padding-inline-end: 10px !important;
+input[type="search"] {
+  padding-inline-end: 5px !important;
 &::-moz-search-clear-button {
   padding: 2px !important;
-  border-radius: 50px !important;
 }
 }
 }
