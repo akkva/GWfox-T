@@ -858,6 +858,9 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 ~ .toolbaritem-combined-buttons .toolbarbutton-1 {
   margin-inline: -3.5px !important;
 }
+~ .unified-extensions-item.chromeclass-toolbar-additional {
+  margin-inline: 2px !important;
+}
 ~ #stop-reload-button {
   border-radius: 0 !important;
   width: 39px !important;
@@ -870,8 +873,8 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   padding: 5.5px !important;
 }
 }
-&[hidden] ~ .toolbarbutton-1,
-&[hidden] ~ .toolbaritem-combined-buttons .toolbarbutton-1 {
+&[hidden] + .toolbarbutton-1,
+&[hidden] + .toolbaritem-combined-buttons .toolbarbutton-1 {
   border-radius: 50% 0 0 50% !important;
   margin-inline-start: 0 !important;
   width: 37.5px !important;
