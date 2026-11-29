@@ -1002,7 +1002,19 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 #PanelUI-menu-button {
   margin-inline-start: 36px !important;
 @media -moz-pref("gwt.oneliner") and (min-width: 610px) and (max-width: 866px) {
-  margin-inline-start: -1.5px !important;  
+  margin-inline-start: -1.5px !important;
+}
+:root:not(:has(#new-tab-button)) & {
+  margin-inline-start: -1.5px !important;
+}
+:root:not(:has(#new-tab-button)):has(#unified-extensions-button[hidden]) & {
+  border-radius: 50% !important;
+  width: 36px !important;
+  height: 36px !important;
+  clip-path: inset(-20px);
+> .toolbarbutton-badge-stack {
+  padding: 9px !important;
+}
 }
 }
 @media -moz-pref("gwt.oneliner") {
