@@ -133,6 +133,16 @@
 .urlbar-background {
   background: color-mix(in srgb, currentColor 15%, transparent) !important;
 }
+@media not -moz-pref("sidebar.verticalTabs") {
+#new-tab-button {
+  opacity: .5 !important;
+}
+@media -moz-pref("gwt.oneliner") {
+#PersonalToolbar {
+  display: none;
+}
+}
+}
 }
 
 :root:not([customizing]) body {
@@ -471,9 +481,6 @@ toolbarbutton.bookmark-item:not(.subviewbutton) {
   order: -1;
   flex: auto;
   z-index: 9 !important;
-:root[customizing]:not([inFullscreen]):has(#tabbrowser-tabs:not([expanded])) & {
-  padding-left: 86px !important;
-}
 }
 #urlbar-container {
   anchor-name: --urlbar;
@@ -956,26 +963,13 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   padding: 10px !important;
 }
 }
-#new-tab-button {
-  background: var(--bg5) !important;
-  box-shadow: var(--bs3) !important;
-  border-radius: 50%;
-  margin: 8px !important;
-  padding: 0 !important;
-  width: 36px !important;
-  height: 36px !important;
-  opacity: 1 !important;
-> .toolbarbutton-icon {
-  width: 36px !important;
-  height: 36px !important;
-  padding: 10px !important;
 }
-}
+#wrapper-new-tab-button, #new-tab-button {
+  display: none !important;
 }
 }
 
 @media not -moz-pref("sidebar.verticalTabs") {
-:root:not([customizing]) {
 #new-tab-button, #tabs-newtab-button {
   background: var(--bg5) !important;
   box-shadow: var(--bs3) !important;
@@ -1036,7 +1030,6 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 }
 #nav-bar #alltabs-button {
   margin: 8px 4px 0 7px !important;
-}
 }
 }
 }
