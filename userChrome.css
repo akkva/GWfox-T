@@ -1007,7 +1007,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 :root:not(:has(#new-tab-button)) & {
   margin-inline-start: -1.5px !important;
 }
-:root:not(:has(#new-tab-button)):has(#unified-extensions-button[hidden]) & {
+:root:not(:has(#new-tab-button)):has(#unified-extensions-button[hidden]):not(:has(#unified-extensions-button ~ .toolbarbutton-1, #unified-extensions-button ~ .toolbaritem-combined-buttons .toolbarbutton-1)) & {
   border-radius: 50% !important;
   width: 36px !important;
   height: 36px !important;
