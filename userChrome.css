@@ -964,6 +964,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   padding: 0 !important;
   width: 36px !important;
   height: 36px !important;
+  opacity: 1 !important;
 > .toolbarbutton-icon {
   width: 36px !important;
   height: 36px !important;
