@@ -133,16 +133,6 @@
 .urlbar-background {
   background: color-mix(in srgb, currentColor 15%, transparent) !important;
 }
-@media not -moz-pref("sidebar.verticalTabs") {
-#new-tab-button {
-  opacity: .5 !important;
-}
-@media -moz-pref("gwt.oneliner") {
-#PersonalToolbar {
-  display: none;
-}
-}
-}
 }
 
 :root:not([customizing]) body {
@@ -896,6 +886,15 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   margin-inline-start: 2px !important;
 }
 }
+@media not -moz-pref("sidebar.verticalTabs") {
+~ .toolbarbutton-1:is(#new-tab-button, #tabs-newtab-button) {
+  margin-inline: 0 !important;
+  width: 40.5px !important;
+}
+&[hidden] + .toolbarbutton-1:is(#new-tab-button, #tabs-newtab-button) {
+  clip-path: inset(-20px 1.5px -20px -.5px);
+}
+}
 }
 
 #PanelUI-menu-button, #nav-bar-overflow-button {
@@ -963,14 +962,27 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
   padding: 10px !important;
 }
 }
+#new-tab-button {
+  background: var(--bg5) !important;
+  box-shadow: var(--bs3) !important;
+  border-radius: 50%;
+  margin: 8px !important;
+  padding: 0 !important;
+  width: 36px !important;
+  height: 36px !important;
+  opacity: 1 !important;
+> .toolbarbutton-icon {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 10px !important;
 }
-#wrapper-new-tab-button, #new-tab-button {
-  display: none !important;
+}
 }
 }
 
 @media not -moz-pref("sidebar.verticalTabs") {
-#new-tab-button, #tabs-newtab-button {
+:root:not([customizing]) {
+:is(#nav-bar, #TabsToolbar) :is(#new-tab-button, #tabs-newtab-button) {
   background: var(--bg5) !important;
   box-shadow: var(--bs3) !important;
   transform: none !important;
@@ -998,7 +1010,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 @media -moz-pref("gwt.oneliner") and (min-width: 610px) and (max-width: 866px) {
   margin-inline-start: -1.5px !important;
 }
-:root:not(:has(#new-tab-button)) & {
+:root:not(:has(#new-tab-button)) &, :root:has(#widget-overflow-fixed-list #new-tab-button) & {
   margin-inline-start: -1.5px !important;
 }
 :root:not(:has(#new-tab-button)):has(#unified-extensions-button[hidden]):not(:has(#unified-extensions-button ~ .toolbarbutton-1, #unified-extensions-button ~ .toolbaritem-combined-buttons .toolbarbutton-1)) & {
@@ -1030,6 +1042,7 @@ toolbar .toolbarbutton-1:not(#back-button, #forward-button, #PanelUI-menu-button
 }
 #nav-bar #alltabs-button {
   margin: 8px 4px 0 7px !important;
+}
 }
 }
 }
