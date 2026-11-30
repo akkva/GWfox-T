@@ -3670,8 +3670,9 @@ tab-group > .tabbrowser-tab,
   font-size: 13px !important;
   border-radius: 8px !important;
   margin-block: 0 !important;
+  opacity: 1 !important;
 @media -moz-pref("gwt.sidebar") {
-  border-radius: 999px !important;
+  border-radius: 50px !important;
 }
 > .toolbarbutton-text {
   display: none;
