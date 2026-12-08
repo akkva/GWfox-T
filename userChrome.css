@@ -2881,6 +2881,14 @@ richlistbox {
   border: none !important;
 }
 
+.picker-item[checked] {
+  outline: 2px solid light-dark(#fff, #333) !important;
+  outline-offset: -8px !important;
+&::after {
+  content: none !important;
+}
+}
+
 #customization-panelWrapper > .panel-arrowcontent,
 #customization-container {
   background-color: transparent !important;
