@@ -16,8 +16,6 @@
 | :--- | :--- |
 | `toolkit.legacyUserProfileCustomizations.stylesheets` | `true` |
 | `svg.context-properties.content.enabled` | `true` |
-| `browser.nova.enabled` | `true` |
-| `browser.newtabpage.activity-stream.nova.enabled` | `true` |
 
 3. Restart Firefox.
 
