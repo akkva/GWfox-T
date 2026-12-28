@@ -187,9 +187,6 @@ panel, .urlbarView {
 #tabbrowser-tabbox {
   box-shadow: none !important;
   outline: none !important;
-:root:not([inDOMFullscreen], [popup-window]) & {
-  backdrop-filter: blur(0);
-}
 }
 
 #tabbrowser-tabpanels {
